@@ -3,7 +3,7 @@
 NEXIS-4 synthetic idol group — debut track **"Zero-Day Resonance"**.
 
 Fully AI-generated (no human performers or human vocal recordings), produced with
-AI singing pipelines (AudioLLM T2M / ACE-Step / DiffSinger paths), plus the
+ACE-Step text-to-music on Replicate (`fishaudio/ace-step-1.5`), plus the
 provided lyrics in `lyrics.txt`.
 
 ## Files
@@ -17,11 +17,10 @@ provided lyrics in `lyrics.txt`.
 
 ## How the track was made
 
-The audio is machine-generated music: lyrics mapped to phonemes
-(CMU), segmented into 28 segments (~74 s of vocals), synthesized with a neural
-singing pipeline (DiffSinger csd_en + HiFi-GAN vocoder), then mixed with the
-instrumental bed (128 BPM, F minor, hip-hop style with 808 sub-bass and dark
-synths, like the "Drip" reference).
+The audio is machine-generated music: lyrics + style prompt fed to ACE-Step
+(`fishaudio/ace-step-1.5` on Replicate GPU) — 128 BPM, F minor, powerful hip-hop
+style (dark synths, 808 sub-bass, melodic K-pop chorus, like the "Drip" reference).
+Output: MP3 (48 kHz, 64 kbps) converted to WAV (44.1 kHz stereo).
 
 ## License
 
