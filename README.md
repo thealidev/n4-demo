@@ -10,9 +10,11 @@ provided lyrics in `lyrics.txt`.
 
 | File | Description |
 |------|-------------|
-| `lyrics.txt` | Song lyrics with section labels (Intro / Verses / Pre-Chorus / Chorus / Outro) |
+| `lyrics.txt` | The lyrics as sung in the track (with section labels + timestamps) |
+| `lyrics_old.txt` | Earlier draft lyrics (kept as backup, not the sung version) |
 | `music.wav` | Full track (WAV, 44.1 kHz) |
 | `music.mp3` | Full track (MP3, 48 kHz, 64 kbps) |
+| `demo.mp4` | 1080p color-coded lyrics video (synced to the vocals) |
 | `LICENSE` | Business Source License 1.1 (converts to MIT after the Change Date) |
 
 ## How the track was made
