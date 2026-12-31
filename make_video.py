@@ -1,112 +1,106 @@
 #!/usr/bin/env python3
-"""Generate a color-coded lyrics video (demo.mp4) for NEXIS-4 Zero-Day Resonance."""
-import subprocess, os, re
+"""Color-coded lyrics video (demo.mp4) for NEXIS-4 Zero-Day Resonance.
 
-COLORS = {
-    "Vexa": "0xFF6B6B",    # coral red  (BGR: none, use ASS hex)
-    "Lumen": "0x4ECDC4",   # teal
-    "Sola": "0xFFE66D",    # yellow
-    "Kaiya": "0x9B5DE5",   # purple
-    "All": "0xFFFFFF",     # white
-    "Section": "0xCCCCCC", # light gray
-}
+Reads lyrics.txt (escaped brackets, merged phrase blocks), splits into lyric
+lines, assigns a colour per idol from the [Section: Singer] headers, and
+renders 1080p ASS subtitles over the ACE-Step track.
+"""
+import subprocess, os, re
 
 REPO = "/home/admin/.openclaw/workspace/n4-demo"
 FFMPEG = "/home/admin/.local/lib/python3.12/site-packages/imageio_ffmpeg/binaries/ffmpeg-linux-x86_64-v9.0.2"
+TOTAL = 215.0
 
-with open(os.path.join(REPO, "lyrics.txt"), encoding="utf-8") as f:
-    lyrics_text = f.read()
+# ---- 1. read + normalise text -------------------------------------------
+raw = open(os.path.join(REPO, "lyrics.txt"), encoding="utf-8").read()
+raw = raw.replace("\\[", "[").replace("\\]", "]")
+raw = raw.replace("\u2019", "'").replace("\u2018", "'")
 
-lines = [l.strip() for l in lyrics_text.strip().split("\n") if l.strip()]
-print(f"Parsed {len(lines)} lines")
+blocks = [b.strip() for b in raw.split("\n") if b.strip()]
 
-total_duration = 215.0
-base_time = total_duration / len(lines)
+# ---- 2. expand merged phrases into lyric lines --------------------------
+# Split before a capitalised word that follows a lowercase letter / comma /
+# question mark (e.g. "the night No silver" -> "the night" + "No silver").
+SPLIT_RE = re.compile(r"(?<=[a-z,?!])\s+(?=[A-Z])")
 
-# ---- speaker tracking ----
-# Walk through lines; section headers like [Verse 1: Kaiya] set the current singer.
-current_speaker = "All"
+def split_phrase(text):
+    parts = SPLIT_RE.split(text)
+    return [p.strip() for p in parts if p.strip()]
 
-def parse_header(line):
-    """Return (is_header, speaker or None)."""
-    if line.startswith("[") and "]" in line:
-        inner = line[1:line.index("]")].strip()
+lines = []   # (kind, speaker, text)  kind: header | lyric
+cur = "All"
+hdr_re = re.compile(r"^\[(.*?)\]$")
+
+for block in blocks:
+    m = hdr_re.match(block)
+    if m:
+        inner = m.group(1)
         if ":" in inner:
-            singer = inner.split(":")[-1].strip()
-            # normalize: "Vexa, Lumen" -> first name; "All" -> All
-            first = singer.split(",")[0].strip()
-            return True, first
-        return True, current_speaker  # header w/o singer info, keep current
-    return False, None
+            cur = inner.split(":")[-1].split(",")[0].strip() or cur
+        speaker = cur
+        lines.append(("header", speaker, block))
+    else:
+        for part in split_phrase(block):
+            lines.append(("lyric", cur, part))
 
-def speaker_for(line):
-    global current_speaker
-    is_header, spk = parse_header(line)
-    if is_header:
-        current_speaker = spk if spk else "All"
-        return "Section", True
-    return current_speaker, False
+print(f"{len(lines)} display lines:")
+for k, s, t in lines[:10]:
+    print(f"  [{k}/{s}] {t}")
 
-# ---- build ASS subtitle file (proper color-coded karaoke style) ----
-def rgb_to_ass_bgr(hex_color):
-    # ffmpeg ASS color format: &HAABBGGRR (alpha last pair ignored here)
-    hex_color = hex_color.lstrip("#") if hex_color.startswith("#") else hex_color.lstrip("0x")
-    r = hex_color[0:2]; g = hex_color[2:4]; b = hex_color[4:6]
-    return f"&H00{b}{g}{r}".upper()
+# ---- 3. ASS file --------------------------------------------------------
+ASS_COLOR = {
+    "Vexa":  "&H006B6BFF",  # coral red
+    "Lumen": "&H00C4CD4E",  # teal
+    "Sola":  "&H006DE6FF",  # yellow
+    "Kaiya": "&H00E55D9B",  # purple
+    "All":   "&H00FFFFFF",  # white
+}
 
-def hex_to_ass(hex_str):
-    # input like "0xFF6B6B" or "#FF6B6B"
-    h = hex_str.lstrip("0x").lstrip("#")
-    r, g, b = h[0:2], h[2:4], h[4:6]
-    return f"&H00{b}{g}{r}".upper()
-
-ASS_COLORS = {k: hex_to_ass(v) for k, v in COLORS.items()}
-
-ass_header = """[Script Info]
+header = """[Script Info]
 ScriptType: v4.00+
 PlayResX: 1920
 PlayResY: 1080
-WrapStyle: 2
+WrapStyle: 0
 ScaledBorderAndShadow: yes
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Section,DejaVu Sans,46,&H00CCCCCC,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,2,1,2,80,80,60,1
-Style: Kaiya,DejaVu Sans,52,&H00E55D9B,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,2,1,2,80,80,60,1
-Style: Lumen,DejaVu Sans,52,&H00C4CD4E,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,2,1,2,80,80,60,1
-Style: Sola,DejaVu Sans,52,&H006DE6FF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,2,1,2,80,80,60,1
-Style: Vexa,DejaVu Sans,52,&H006B6BFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,2,1,2,80,80,60,1
-Style: All,DejaVu Sans,52,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,2,1,2,80,80,60,1
+Style: Section,DejaVu Sans,40,&H00AAAAAA,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,2,1,2,80,80,70,1
+Style: Kaiya,DejaVu Sans,54,&H00E55D9B,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,3,1,2,80,80,70,1
+Style: Lumen,DejaVu Sans,54,&H00C4CD4E,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,3,1,2,80,80,70,1
+Style: Sola,DejaVu Sans,54,&H006DE6FF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,3,1,2,80,80,70,1
+Style: Vexa,DejaVu Sans,54,&H006B6BFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,3,1,2,80,80,70,1
+Style: All,DejaVu Sans,54,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,3,1,2,80,80,70,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
 
-def sec_to_ass(t):
-    h = int(t // 3600)
-    m = int((t % 3600) // 60)
-    s = t % 60
+def ass_time(t):
+    h = int(t // 3600); m = int((t % 3600) // 60); s = t % 60
     return f"{h}:{m:02d}:{s:05.2f}"
 
+step = TOTAL / len(lines)
 events = []
-for i, line in enumerate(lines):
-    speaker, is_header = speaker_for(line)
-    style = "Section" if is_header else (speaker if speaker in ("Kaiya","Lumen","Sola","Vexa","All") else "All")
-    start = i * base_time
-    end = start + base_time - 0.15  # small gap between lines
-    text = line.replace("\n", "\\N")
-    events.append(f"Dialogue: 0,{sec_to_ass(start)},{sec_to_ass(end)},{style},,0,0,0,,{text}")
+for i, (kind, speaker, text) in enumerate(lines):
+    start = i * step
+    end = (i + 1) * step - 0.10
+    style = "Section" if kind == "header" else (
+        speaker if speaker in ("Kaiya", "Lumen", "Sola", "Vexa") else "All"
+    )
+    safe = text.replace("{", "(").replace("}", ")")
+    events.append(f"Dialogue: 0,{ass_time(start)},{ass_time(end)},{style},,0,0,0,,{safe}")
 
-ass_path = "/tmp/lyrics.ass"
+ass_path = os.path.join(REPO, "lyrics.ass")
 with open(ass_path, "w", encoding="utf-8") as f:
-    f.write(ass_header + "\n".join(events) + "\n")
-print(f"ASS file: {ass_path} ({len(events)} events)")
+    f.write(header + "\n".join(events) + "\n")
+print(f"wrote {ass_path} ({len(events)} events)")
 
-# ---- generate video ----
+# ---- 4. encode ----------------------------------------------------------
 output = os.path.join(REPO, "demo.mp4")
 cmd = [
     FFMPEG, "-y",
-    "-f", "lavfi", "-i", f"color=c=0x0D0D1A:s=1920x1080:r=25:d={total_duration}",
+    "-f", "lavfi", "-i", f"color=c=0x0D0D1A:s=1920x1080:r=25:d={TOTAL}",
     "-i", os.path.join(REPO, "music.mp3"),
     "-vf", f"subtitles={ass_path}",
     "-map", "0:v", "-map", "1:a",
@@ -116,10 +110,10 @@ cmd = [
     "-shortest",
     output,
 ]
-print("Encoding 1080p video...")
+print("encoding 1080p...")
 r = subprocess.run(cmd, capture_output=True, text=True)
+print("rc:", r.returncode)
 if r.returncode != 0:
-    print("FFMPEG FAILED:")
-    print(r.stderr[-1500:])
+    print(r.stderr[-1200:])
 else:
     print(f"OK: {output} ({os.path.getsize(output)/1e6:.1f} MB)")

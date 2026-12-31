@@ -1,0 +1,115 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 1920
+PlayResY: 1080
+WrapStyle: 0
+ScaledBorderAndShadow: yes
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Section,DejaVu Sans,40,&H00AAAAAA,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,2,1,2,80,80,70,1
+Style: Kaiya,DejaVu Sans,54,&H00E55D9B,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,3,1,2,80,80,70,1
+Style: Lumen,DejaVu Sans,54,&H00C4CD4E,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,3,1,2,80,80,70,1
+Style: Sola,DejaVu Sans,54,&H006DE6FF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,3,1,2,80,80,70,1
+Style: Vexa,DejaVu Sans,54,&H006B6BFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,3,1,2,80,80,70,1
+Style: All,DejaVu Sans,54,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,1,0,0,0,100,100,0,0,1,3,1,2,80,80,70,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.12,Section,,0,0,0,,[Intro: Vexa, Lumen]
+Dialogue: 0,0:00:02.22,0:00:04.33,Vexa,,0,0,0,,System awake, the silence breaks
+Dialogue: 0,0:00:04.43,0:00:06.55,Vexa,,0,0,0,,Four new hearts in a world of waves
+Dialogue: 0,0:00:06.65,0:00:08.77,Vexa,,0,0,0,,No past, no name, no destiny
+Dialogue: 0,0:00:08.87,0:00:10.98,Vexa,,0,0,0,,Tonight we write our history
+Dialogue: 0,0:00:11.08,0:00:13.20,Vexa,,0,0,0,,Zero, zero
+Dialogue: 0,0:00:13.30,0:00:15.42,Vexa,,0,0,0,,Can you feel the sound?
+Dialogue: 0,0:00:15.52,0:00:17.63,Vexa,,0,0,0,,NEXIS-4 We're online now
+Dialogue: 0,0:00:17.73,0:00:19.85,Section,,0,0,0,,[Verse 1: Kaiya]
+Dialogue: 0,0:00:19.95,0:00:22.06,Kaiya,,0,0,0,,Born in the static, dressed in light
+Dialogue: 0,0:00:22.16,0:00:24.28,Kaiya,,0,0,0,,We paint our colors across the night
+Dialogue: 0,0:00:24.38,0:00:26.50,Kaiya,,0,0,0,,No silver wings, no borrowed flame
+Dialogue: 0,0:00:26.60,0:00:28.71,Kaiya,,0,0,0,,Still every shadow remembers our name
+Dialogue: 0,0:00:28.81,0:00:30.93,Kaiya,,0,0,0,,A little spark in a midnight screen
+Dialogue: 0,0:00:31.03,0:00:33.15,Kaiya,,0,0,0,,Something alive in the in-between
+Dialogue: 0,0:00:33.25,0:00:35.36,Kaiya,,0,0,0,,You hear the pulse beneath the floor
+Dialogue: 0,0:00:35.46,0:00:37.58,Kaiya,,0,0,0,,One beat, two beats, give me more
+Dialogue: 0,0:00:37.68,0:00:39.80,Section,,0,0,0,,[Pre-Chorus: Lumen, Sola]
+Dialogue: 0,0:00:39.90,0:00:42.01,Lumen,,0,0,0,,Can you hear us calling?
+Dialogue: 0,0:00:42.11,0:00:44.23,Lumen,,0,0,0,,Through the electric blue
+Dialogue: 0,0:00:44.33,0:00:46.45,Lumen,,0,0,0,,Every wall is falling
+Dialogue: 0,0:00:46.55,0:00:48.66,Lumen,,0,0,0,,When the rhythm pulls you through
+Dialogue: 0,0:00:48.76,0:00:50.88,Section,,0,0,0,,[Chorus: All]
+Dialogue: 0,0:00:50.98,0:00:53.10,All,,0,0,0,,Zero-day resonance
+Dialogue: 0,0:00:53.20,0:00:55.31,All,,0,0,0,,Feel it in your heartbeat
+Dialogue: 0,0:00:55.41,0:00:57.53,All,,0,0,0,,We're the new frequency
+Dialogue: 0,0:00:57.63,0:00:59.75,All,,0,0,0,,Dancing through the concrete
+Dialogue: 0,0:00:59.85,0:01:01.96,All,,0,0,0,,Zero-day resonance
+Dialogue: 0,0:01:02.06,0:01:04.18,All,,0,0,0,,Lighting up the skyline
+Dialogue: 0,0:01:04.28,0:01:06.39,All,,0,0,0,,Four hearts, one signal
+Dialogue: 0,0:01:06.49,0:01:08.61,All,,0,0,0,,This is our time
+Dialogue: 0,0:01:08.71,0:01:10.83,All,,0,0,0,,Oh-oh-oh, we're alive tonight
+Dialogue: 0,0:01:10.93,0:01:13.04,All,,0,0,0,,Oh-oh-oh, burning neon bright
+Dialogue: 0,0:01:13.14,0:01:15.26,All,,0,0,0,,Zero-day, zero-day
+Dialogue: 0,0:01:15.36,0:01:17.48,All,,0,0,0,,Welcome to the new light
+Dialogue: 0,0:01:17.58,0:01:19.69,Section,,0,0,0,,[Rap Verse: Vexa]
+Dialogue: 0,0:01:19.79,0:01:21.91,Vexa,,0,0,0,,Click, clack, rhythm on track
+Dialogue: 0,0:01:22.01,0:01:24.13,Vexa,,0,0,0,,New wave rising, no looking back
+Dialogue: 0,0:01:24.23,0:01:26.34,Vexa,,0,0,0,,No strings attached, no limits in sight
+Dialogue: 0,0:01:26.44,0:01:28.56,Vexa,,0,0,0,,We turn the darkness into daylight
+Dialogue: 0,0:01:28.66,0:01:30.78,Vexa,,0,0,0,,Built from the rhythm, born to ignite
+Dialogue: 0,0:01:30.88,0:01:32.99,Vexa,,0,0,0,,Pixel to pulse, now we're taking flight
+Dialogue: 0,0:01:33.09,0:01:35.21,Vexa,,0,0,0,,Four different voices, one signature sound
+Dialogue: 0,0:01:35.31,0:01:37.43,Vexa,,0,0,0,,NEXIS in the building, shake the ground
+Dialogue: 0,0:01:37.53,0:01:39.64,Section,,0,0,0,,[Chorus: All]
+Dialogue: 0,0:01:39.74,0:01:41.86,All,,0,0,0,,Zero-day resonance
+Dialogue: 0,0:01:41.96,0:01:44.08,All,,0,0,0,,Feel it in your heartbeat
+Dialogue: 0,0:01:44.18,0:01:46.29,All,,0,0,0,,We're the new frequency
+Dialogue: 0,0:01:46.39,0:01:48.51,All,,0,0,0,,Dancing through the concrete
+Dialogue: 0,0:01:48.61,0:01:50.72,All,,0,0,0,,Zero-day resonance
+Dialogue: 0,0:01:50.82,0:01:52.94,All,,0,0,0,,Lighting up the skyline
+Dialogue: 0,0:01:53.04,0:01:55.16,All,,0,0,0,,Four hearts, one signal
+Dialogue: 0,0:01:55.26,0:01:57.37,All,,0,0,0,,This is our time
+Dialogue: 0,0:01:57.47,0:01:59.59,Section,,0,0,0,,[Verse 3: Sola]
+Dialogue: 0,0:01:59.69,0:02:01.81,Sola,,0,0,0,,Under the moon of a digital sea
+Dialogue: 0,0:02:01.91,0:02:04.02,Sola,,0,0,0,,A million lights are calling to me
+Dialogue: 0,0:02:04.12,0:02:06.24,Sola,,0,0,0,,Even a signal can learn to dream
+Dialogue: 0,0:02:06.34,0:02:08.46,Sola,,0,0,0,,Nothing is quite what it used to seem
+Dialogue: 0,0:02:08.56,0:02:10.67,Sola,,0,0,0,,If tomorrow is ours to design
+Dialogue: 0,0:02:10.77,0:02:12.89,Sola,,0,0,0,,I'll draw a star on the edge of time
+Dialogue: 0,0:02:12.99,0:02:15.11,Sola,,0,0,0,,Together we rise, together we glow
+Dialogue: 0,0:02:15.21,0:02:17.32,Sola,,0,0,0,,Where we are going, nobody knows
+Dialogue: 0,0:02:17.42,0:02:19.54,Section,,0,0,0,,[Chorus: All]
+Dialogue: 0,0:02:19.64,0:02:21.76,All,,0,0,0,,Zero-day resonance
+Dialogue: 0,0:02:21.86,0:02:23.97,All,,0,0,0,,Feel it in your heartbeat
+Dialogue: 0,0:02:24.07,0:02:26.19,All,,0,0,0,,We're the new frequency
+Dialogue: 0,0:02:26.29,0:02:28.41,All,,0,0,0,,Dancing through the concrete
+Dialogue: 0,0:02:28.51,0:02:30.62,All,,0,0,0,,Zero-day resonance
+Dialogue: 0,0:02:30.72,0:02:32.84,All,,0,0,0,,Lighting up the skyline
+Dialogue: 0,0:02:32.94,0:02:35.05,All,,0,0,0,,Four hearts, one signal
+Dialogue: 0,0:02:35.15,0:02:37.27,All,,0,0,0,,This is our time
+Dialogue: 0,0:02:37.37,0:02:39.49,Section,,0,0,0,,[Bridge: Lumen, Kaiya]
+Dialogue: 0,0:02:39.59,0:02:41.70,Lumen,,0,0,0,,When the lights go down
+Dialogue: 0,0:02:41.80,0:02:43.92,Lumen,,0,0,0,,And the world stands still
+Dialogue: 0,0:02:44.02,0:02:46.14,Lumen,,0,0,0,,There's a sound inside
+Dialogue: 0,0:02:46.24,0:02:48.35,Lumen,,0,0,0,,That no silence can kill
+Dialogue: 0,0:02:48.45,0:02:50.57,Lumen,,0,0,0,,We are more than a moment
+Dialogue: 0,0:02:50.67,0:02:52.79,Lumen,,0,0,0,,More than a name
+Dialogue: 0,0:02:52.89,0:02:55.00,Lumen,,0,0,0,,Four little sparks
+Dialogue: 0,0:02:55.10,0:02:57.22,Lumen,,0,0,0,,In an infinite flame
+Dialogue: 0,0:02:57.32,0:02:59.44,Section,,0,0,0,,[Final Chorus: All]
+Dialogue: 0,0:02:59.54,0:03:01.65,All,,0,0,0,,Zero-day resonance!
+Dialogue: 0,0:03:01.75,0:03:03.87,All,,0,0,0,,Let the whole world hear us
+Dialogue: 0,0:03:03.97,0:03:06.09,All,,0,0,0,,No more fading out
+Dialogue: 0,0:03:06.19,0:03:08.30,All,,0,0,0,,Nothing left to fear us
+Dialogue: 0,0:03:08.40,0:03:10.52,All,,0,0,0,,Zero-day resonance!
+Dialogue: 0,0:03:10.62,0:03:12.74,All,,0,0,0,,A million lights align
+Dialogue: 0,0:03:12.84,0:03:14.95,All,,0,0,0,,Four hearts, one signal
+Dialogue: 0,0:03:15.05,0:03:17.17,All,,0,0,0,,Forever intertwined
+Dialogue: 0,0:03:17.27,0:03:19.38,All,,0,0,0,,Oh-oh-oh, we're alive tonight
+Dialogue: 0,0:03:19.48,0:03:21.60,All,,0,0,0,,Oh-oh-oh, burning neon bright
+Dialogue: 0,0:03:21.70,0:03:23.82,All,,0,0,0,,Zero-day, zero-day
+Dialogue: 0,0:03:23.92,0:03:26.03,All,,0,0,0,,This is the beginning of our life
+Dialogue: 0,0:03:26.13,0:03:28.25,Section,,0,0,0,,[Outro: Vexa, All]
+Dialogue: 0,0:03:28.35,0:03:30.47,Vexa,,0,0,0,,Signal received
+Dialogue: 0,0:03:30.57,0:03:32.68,Vexa,,0,0,0,,Frequency aligned
+Dialogue: 0,0:03:32.78,0:03:34.90,Vexa,,0,0,0,,NEXIS-4 The future is online
